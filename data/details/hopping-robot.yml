@@ -1,0 +1,48 @@
+# 프로젝트 상세 내용
+title: "단일 다리 호핑 로봇의 실시간 제어와 점프 높이 제어"
+blocks:
+  - { type: h, text: "개요" }
+  - { type: p, text: "수직 레일에 달린 단일 다리 호핑 로봇(모터 2개, 평행사변형 다리, 레이저 높이 센서)을 Speedgoat 실시간 타깃에서 1 kHz로 제어해, 원하는 높이만큼 쉬지 않고 연속으로 뛰도록 하는 연구입니다." }
+  - { type: li, level: 1, text: "모터: Unitree GO-M8010-6 × 2 (hip, crank), 감속비 6.33, 관절 최대 토크 23.7 N·m" }
+  - { type: li, level: 1, text: "다리: 링크 길이 0.22 m의 평행사변형 구조, 발끝 힘을 τ = Jᵀ(θ)·F로 관절 토크로 변환" }
+  - { type: li, level: 1, text: "센서: 모터 엔코더, Modbus 레이저 거리 센서 (공중 높이 측정)" }
+  - { type: img, src: images/details/hopping-robot/01_robot.jpg, caption: "그림 1. 단일 다리 호핑 로봇" }
+
+  - { type: h, text: "시스템 구성" }
+  - { type: p, text: "제어는 Speedgoat(Simulink Real-Time)가 1 ms 고정 주기로 수행하고, Teensy 4.1은 UDP ↔ RS-485 통신 브리지 역할만 합니다." }
+  - { type: li, level: 1, text: "기존 Teensy 펌웨어는 2 ms로 설정되어 있었지만 실제로는 약 6 ms로 돌고 있었음 → 실시간 타깃으로 옮겨 1 ms 고정 주기, 1 ms 로그, 실시간 대시보드 확보" }
+  - { type: li, level: 1, text: "펌웨어 제어 로직을 MATLAB 함수로 그대로 이식하고, URDF 강체 시뮬레이션에서 원본과 오차 1e-12 수준으로 일치함을 확인한 뒤 실제 로봇에 적용" }
+  - { type: li, level: 1, text: "6 ms 주기에 맞춰져 있던 램프·필터·미분 게인을 시간 기준으로 환산" }
+
+  - { type: h, text: "제어기: 작업공간 임피던스 제어 (안쪽 루프, 1 kHz)" }
+  - { type: p, text: "상태 머신(홈 → 착지·서기 → 밀기 → 비행)이 단계마다 발끝 목표점과 게인을 바꾸고, 발끝이 목표점에 스프링·댐퍼로 묶인 것처럼 움직이도록 토크를 계산합니다. 다리축 PD가 hip 토크를 더해 다리를 수직으로 유지합니다." }
+  - { type: img, src: images/details/hopping-robot/02_inner_loop.png, caption: "그림 2. 안쪽 루프 제어 블록선도" }
+  - { type: li, level: 1, text: "착지 판정을 레이저(실제 착지보다 60~100 ms 늦음) 대신 다리가 2 cm 눌리는 순간으로 바꿔 77 ms 빨리 감지" }
+  - { type: li, level: 1, text: "밀기 시작 토크 램프 0.6 s → 0.05 s로 줄여 밀기 직전 주저앉는 문제 해결" }
+  - { type: li, level: 1, text: "펌웨어의 12 ms 루프 지연을 없애 바닥 접촉 시 12~25 Hz 떨림 제거" }
+  - { type: li, level: 1, text: "공중 다리축 게인과 비행 피드포워드 조정으로 공중 진동 토크 2.14 → 0.17 N·m, 이륙 직후 발 앞차기 42 → 20 mm" }
+
+  - { type: h, text: "점프 높이 제어 (바깥 루프, 점프마다 1회)" }
+  - { type: p, text: "밀기 힘 u를 한 점프 동안 일정하게 두고, 점프가 끝날 때마다 측정한 발끝 정점과 목표의 차이로 u를 고칩니다 (u_{k+1} = u_k + K_i(h* − h_k)). 오차가 점프마다 약 절반으로 줄어듭니다." }
+  - { type: li, level: 1, text: "목표는 도달 가능한 최대 높이 − 10 mm로 제한하고, 최대 힘으로도 닿지 못하면 최대 높이를 스스로 낮춤" }
+  - { type: img, src: images/details/hopping-robot/03_outer_loop.png, caption: "그림 3. 점프 높이 제어 블록선도" }
+  - { type: img, src: images/details/hopping-robot/04_height_control.png, caption: "그림 4. 점프별 발끝 최고 높이와 목표 (한 실험 39회 점프)" }
+  - { type: li, level: 1, text: "목표를 바꾸면 3~4번 점프 안에 ±3 mm 이내로 수렴 (예: 98 mm 목표 → 132·111·103·99 mm)" }
+  - { type: li, level: 1, text: "연속 호핑: 착지 후 눌림이 멈추면 바로 다시 밀기 → 주기 0.71 s (단일 3.8 s), 발끝 정점 204 mm" }
+  - { type: li, level: 1, text: "최대 관절 토크 13.5 N·m, 최대 구동 전력 91 W, 모터 온도 35 °C 이하, 모터 에러 0회" }
+
+  - { type: h, text: "실험 영상" }
+  - { type: mp4, src: images/details/hopping-robot/demo_single.mp4, caption: "영상 1. 단일 호핑" }
+  - { type: mp4, src: images/details/hopping-robot/demo_height.mp4, caption: "영상 2. 높이 제어 (목표 높이 변경)" }
+  - { type: mp4, src: images/details/hopping-robot/demo_continuous.mp4, caption: "영상 3. 연속 호핑" }
+
+  - { type: h, text: "실시간 대시보드와 안전 장치" }
+  - { type: p, text: "Simulink 대시보드에서 호핑 모드(단일/연속), 높이 목표 노브, 토크·전력 게이지, 스코프, 3D 뷰어로 실험을 운용합니다." }
+  - { type: img, src: images/details/hopping-robot/05_dashboard.jpg, caption: "그림 5. 실시간 대시보드" }
+  - { type: li, level: 1, text: "통신 끊김(명령 10 ms, 피드백 20 ms) 시 토크 0, 관절 토크 ±23.7 N·m 제한, 구동 전력 85 W 초과 시 토크 축소, 모터 에러 시 즉시 정지" }
+
+  - { type: h, text: "다음 단계" }
+  - { type: li, level: 1, text: "전원 교체(24 V 10~15 A) 후 웅크리기 동작으로 더 높은 점프 (시뮬레이션 275 mm 이상)" }
+  - { type: li, level: 1, text: "연속 호핑과 높이 제어 결합" }
+  - { type: li, level: 1, text: "착지 시 흡수하는 에너지(점프당 약 4~5 J) 회생" }
+  - { type: li, level: 1, text: "실제 로봇 위에서의 자동 파라미터 튜닝" }

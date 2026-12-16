@@ -14,7 +14,7 @@ GitHub Pages로 배포되는 개인 홈페이지입니다. 빌드 과정 없이 
 
 - **More (상세 페이지):** `data/details/<프로젝트 id>.yml`을 만들고 `projects.yml`의 그 프로젝트에 `detail: true`를 넣으면
   카드에 "More →" 버튼이 생기고 `project.html?id=<id>`에서 상세 내용이 보입니다.
-  블록 종류: `h`(소제목), `h4`(작은 제목), `p`(문단), `li`(목록, `level` 1~3), `img`(그림, `caption`), `video`(드라이브 ID)
+  블록 종류: `h`(소제목), `h4`(작은 제목), `p`(문단), `li`(목록, `level` 1~3), `img`(그림, `caption`), `video`(드라이브 ID), `mp4`(저장소 안의 영상 파일 `src`, `caption` — 몇 MB 이하의 짧은 영상만)
 - **증명서·성적표:** `data/details/award-*.yml`, `cert-*.yml`, `gpa.yml`의 이미지가 "증명서 보기" 버튼으로 열립니다.
   수상·학력·수료 항목에 `proof: <파일 이름>`, 관련 프로젝트는 `project: <프로젝트 id>`로 연결합니다.
 - 프로젝트 영상은 구글 드라이브 파일 ID를 `video:`에 적으면 "영상 보기" 버튼으로 재생됩니다.

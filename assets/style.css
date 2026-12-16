@@ -171,6 +171,7 @@ body[data-page="project"] .profile { display: none; }
 .d-fig { margin: 18px 0 22px; }
 .d-fig img { margin: 0 auto; max-height: 560px; width: auto; border-radius: 12px; border: 1px solid var(--line); cursor: zoom-in; background: #fff; }
 .d-fig figcaption { text-align: center; color: var(--ink-3); font-size: .88rem; margin-top: 8px; }
+.d-video { display: block; margin: 0 auto; max-height: 560px; max-width: 100%; border-radius: 12px; background: #000; }
 .d-embed { position: relative; aspect-ratio: 16 / 9; margin: 18px 0 22px; border-radius: 12px; overflow: hidden; background: #000; }
 .d-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 

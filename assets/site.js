@@ -182,6 +182,8 @@ function detailBlocksHTML(blocks) {
       html += `<figure class="d-fig"><img src="${esc(b.src)}" alt="${esc(b.caption || "")}" loading="lazy" data-zoom="${esc(b.src)}" data-caption="${esc(b.caption || "")}">${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
     else if (b.type === "video")
       html += `<div class="d-embed"><iframe src="https://drive.google.com/file/d/${esc(b.id)}/preview" allow="autoplay; fullscreen" loading="lazy" title="영상"></iframe></div>`;
+    else if (b.type === "mp4")
+      html += `<figure class="d-fig"><video class="d-video" src="${esc(b.src)}" controls muted playsinline preload="metadata"></video>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
   }
   flush();
   return html;

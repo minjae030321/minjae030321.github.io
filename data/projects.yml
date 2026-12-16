@@ -15,6 +15,22 @@
 #     featured: true                # 홈 화면에 표시
 #     detail: true                  # data/details/<id>.yml 상세 페이지(More)가 있을 때
 
+- id: hopping-robot
+  detail: true
+  category: research
+  group: 방위산업기술융합연구소
+  featured: true
+  title: 단일 다리 호핑 로봇의 실시간 제어와 점프 높이 제어
+  period: 2026.11 – 진행 중
+  role: 실시간 제어 시스템 구축, 제어기 설계·튜닝
+  summary: 평행사변형 다리를 가진 단일 다리 호핑 로봇을 Speedgoat 기반 1 kHz 실시간 제어로 옮기고, 원하는 높이만큼 쉬지 않고 연속으로 뛰도록 만들었습니다.
+  points:
+    - Teensy 펌웨어 제어기를 Simulink Real-Time으로 이식해 실제 약 6 ms이던 제어 주기를 1 ms로 고정
+    - 작업공간 임피던스 제어에 점프별 높이 제어를 더해 3~4번 점프 안에 목표 정점 높이 ±3 mm 도달
+    - 연속 호핑 주기 0.71 s, 발끝 정점 204 mm, 한 실험 39회 점프 동안 모터 에러 0회
+  tools: [MATLAB/Simulink, Simulink Real-Time, Speedgoat, Teensy 4.1, C/C++]
+  image: images/projects/hopping-robot.jpg
+
 - id: ankle-energywheel
   detail: true
   category: research
