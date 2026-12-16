@@ -10,7 +10,7 @@
 #     points: [핵심 내용, ...]      # 선택
 #     tools: [SolidWorks, Python]
 #     image: images/projects/xxx.jpg
-#     video: 구글 드라이브 파일 ID   # 선택 (공유: 링크가 있는 모든 사용자)
+#     video: 구글 드라이브 파일 ID   # 선택 (공유: 링크가 있는 모든 사용자) 또는 저장소 안의 .mp4 경로
 #     links: [{ label: DOI, url: https://... }]   # 선택
 #     featured: true                # 홈 화면에 표시
 #     detail: true                  # data/details/<id>.yml 상세 페이지(More)가 있을 때
@@ -30,6 +30,7 @@
     - 연속 호핑 주기 0.71 s, 발끝 정점 204 mm, 한 실험 39회 점프 동안 모터 에러 0회
   tools: [MATLAB/Simulink, Simulink Real-Time, Speedgoat, Teensy 4.1, C/C++]
   image: images/projects/hopping-robot.jpg
+  video: images/projects/hopping-robot.mp4
 
 - id: ankle-energywheel
   detail: true

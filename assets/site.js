@@ -129,17 +129,18 @@ function setupLightbox() {
   document.body.insertAdjacentHTML("beforeend", `
     <div class="lightbox" role="dialog" aria-modal="true">
       <button class="close" aria-label="닫기">×</button>
-      <div class="box"><div class="frame"><iframe allow="autoplay; fullscreen" title="미리보기"></iframe></div><div class="gallery"></div><h3></h3></div>
+      <div class="box"><div class="frame"><iframe allow="autoplay; fullscreen" title="미리보기"></iframe><video controls playsinline hidden></video></div><div class="gallery"></div><h3></h3></div>
     </div>`);
   const lb = $(".lightbox");
   const frame = lb.querySelector("iframe");
+  const player = lb.querySelector("video"); // video: 값이 .mp4 경로면 드라이브 대신 직접 재생
   const gallery = lb.querySelector(".gallery");
   const open = (title, mode) => {
     lb.querySelector("h3").textContent = title || "";
     lb.dataset.mode = mode;
     lb.classList.add("open");
   };
-  const close = () => { frame.src = "about:blank"; gallery.innerHTML = ""; lb.classList.remove("open"); };
+  const close = () => { frame.src = "about:blank"; player.pause(); player.removeAttribute("src"); gallery.innerHTML = ""; lb.classList.remove("open"); };
   lb.querySelector(".close").onclick = close;
   lb.onclick = (e) => { if (e.target === lb || e.target === gallery) close(); };
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
@@ -148,7 +149,15 @@ function setupLightbox() {
     const proof = e.target.closest("[data-proof]");
     const zoom = e.target.closest("[data-zoom]");
     if (video) {
-      frame.src = `https://drive.google.com/file/d/${encodeURIComponent(video.dataset.video)}/preview`;
+      const mp4 = /\.mp4$/i.test(video.dataset.video);
+      frame.hidden = mp4;
+      player.hidden = !mp4;
+      if (mp4) {
+        player.src = video.dataset.video;
+        player.play().catch(() => {});
+      } else {
+        frame.src = `https://drive.google.com/file/d/${encodeURIComponent(video.dataset.video)}/preview`;
+      }
       open(video.dataset.title, "video");
     } else if (proof) {
       const d = await loadData(`details/${proof.dataset.proof}`);
